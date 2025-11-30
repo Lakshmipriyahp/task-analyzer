@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Mermaid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false });
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>Smart Task Analyzer</h1>
+  </header>
+
+  <main>
+
+    <!-- Add Task Section -->
+    <section class="card">
+      <h2>Add Task</h2>
+      <form id="task-form">
+        <input id="title" placeholder="Title" />
+        <input id="due_date" placeholder="Due Date (YYYY-MM-DD)" />
+        <input id="estimated_hours" placeholder="Estimated Hours" />
+        <input id="importance" placeholder="Importance (1-10)" />
+        <input id="dependencies" placeholder="Dependencies (comma separated ids)" />
+        <button id="add">Add Task</button>
+      </form>
+    </section>
+
+    <!-- Bulk JSON Input -->
+    <section class="card">
+      <h2>Bulk JSON Input</h2>
+      <textarea id="bulk" placeholder="Paste JSON array of tasks..."></textarea>
+    </section>
+
+    <!-- Strategy Selector -->
+    <section class="card">
+      <h2>Strategy</h2>
+      <select id="strategy">
+        <option value="smart">Smart Balance</option>
+        <option value="fast">Fastest First</option>
+        <option value="impact">Impact Focused</option>
+        <option value="deadline">Deadline Driven</option>
+      </select>
+      <button id="analyze">Analyze Tasks</button>
+    </section>
+
+    <!-- Task list -->
+    <section class="card">
+      <h2>Tasks</h2>
+      <ul id="task-list"></ul>
+    </section>
+
+    <!-- Results Section -->
+    <section class="card">
+      <h2>Results</h2>
+      <div id="results"></div>
+    </section>
+
+    <!-- 🚀 FINAL: ONLY ONE Graph Section -->
+    <section class="card">
+      <h2>Dependency Graph</h2>
+      <div id="graph" class="mermaid">
+        Loading graph...
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="script.js"></script>
+  <script src="graph.js"></script>
+
+</body>
+</html>
